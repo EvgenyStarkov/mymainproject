@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Перенаправляем все запросы на фронт-контроллер (index.php)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /controllers/FrontController.php [QSA,L]
+
+# Дополнительные настройки для корректной работы
+Options -Indexes
+DirectoryIndex /controllers/FrontController.php
+
+
+php_value upload_max_filesize 10G
+php_value post_max_size 10G
+php_value max_execution_time 500
+php_value max_input_time 500
+php_value memory_limit 10G
+LimitRequestBody 50737418240
+
+
